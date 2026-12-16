@@ -15,8 +15,11 @@ import {
   FaListUl,
   FaPalette,
   FaStrikethrough,
+  FaTable,
+  FaTrashAlt,
   FaUnderline
 } from 'react-icons/fa';
+import { TableKit } from '@tiptap/extension-table';
 import Image from '@tiptap/extension-image';
 import Link from '@tiptap/extension-link';
 import TextAlign from '@tiptap/extension-text-align';
@@ -297,6 +300,13 @@ const MaterialRichTextEditor = ({ value, onChange, placeholder = 'Write your con
         minHeight: 60,
         alwaysPreserveAspectRatio: true
       }
+    }),
+    TableKit.configure({
+      table: {
+        resizable: true,
+        renderWrapper: true,
+        cellMinWidth: 80
+      }
     })
   ], []);
 
@@ -403,6 +413,16 @@ const MaterialRichTextEditor = ({ value, onChange, placeholder = 'Write your con
 
   const selectedImage = getSelectedImage(editor);
   const selectedImageAlign = selectedImage?.node.attrs.imageAlign || 'center';
+  const isInTable = editor.isActive('table');
+  const tableActions = [
+    { label: '+ Row', title: 'Add row below', run: (chain) => chain.addRowAfter(), can: (can) => can.addRowAfter() },
+    { label: '− Row', title: 'Delete row', run: (chain) => chain.deleteRow(), can: (can) => can.deleteRow() },
+    { label: '+ Col', title: 'Add column right', run: (chain) => chain.addColumnAfter(), can: (can) => can.addColumnAfter() },
+    { label: '− Col', title: 'Delete column', run: (chain) => chain.deleteColumn(), can: (can) => can.deleteColumn() },
+    { label: 'Header', title: 'Toggle header row', run: (chain) => chain.toggleHeaderRow(), can: (can) => can.toggleHeaderRow() },
+    { label: 'Merge', title: 'Merge selected cells', run: (chain) => chain.mergeCells(), can: (can) => can.mergeCells() },
+    { label: 'Split', title: 'Split cell', run: (chain) => chain.splitCell(), can: (can) => can.splitCell() }
+  ];
 
   return (
     <div className="material-editor">
@@ -461,6 +481,34 @@ const MaterialRichTextEditor = ({ value, onChange, placeholder = 'Write your con
         </ToolbarButton>
         <ToolbarButton title="Link" active={editor.isActive('link')} onClick={setLink}><FaLink /></ToolbarButton>
         <ToolbarButton title="Image" onClick={() => fileInputRef.current?.click()}><FaImage /></ToolbarButton>
+        <ToolbarButton
+          title="Insert table"
+          active={isInTable}
+          disabled={!editor.can().insertTable({ rows: 3, cols: 3, withHeaderRow: true })}
+          onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+        >
+          <FaTable />
+        </ToolbarButton>
+
+        {isInTable && (
+          <span className="material-editor__image-tools material-editor__table-tools" aria-label="Table tools">
+            <span className="material-editor__image-tools-label" title="Table tools"><FaTable /></span>
+            {tableActions.map((action) => (
+              <ToolbarButton
+                key={action.label}
+                title={action.title}
+                active={action.label === 'Header' && editor.isActive('tableHeader')}
+                disabled={!action.can(editor.can().chain().focus()).run()}
+                onClick={() => action.run(editor.chain().focus()).run()}
+              >
+                {action.label}
+              </ToolbarButton>
+            ))}
+            <ToolbarButton title="Delete table" onClick={() => editor.chain().focus().deleteTable().run()}>
+              <FaTrashAlt />
+            </ToolbarButton>
+          </span>
+        )}
 
         {selectedImage && (
           <span className="material-editor__image-tools" aria-label="Image position">

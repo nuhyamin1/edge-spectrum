@@ -401,6 +401,77 @@
   font-weight: 800;
 }
 
+.material-reader .material-content .tableWrapper {
+  overflow-x: auto;
+  margin: 1.5em 0;
+  border: 1px solid var(--reader-line);
+  border-radius: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.material-reader .material-content table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.material-reader .material-content > table {
+  margin: 1.5em 0;
+}
+
+.material-reader .material-content th,
+.material-reader .material-content td {
+  padding: 0.65em 0.85em;
+  border: 1px solid var(--reader-line);
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Inside the wrapper the wrapper draws the outer border. */
+.material-reader .material-content .tableWrapper tr:first-child > * {
+  border-top: 0;
+}
+
+.material-reader .material-content .tableWrapper tr:last-child > * {
+  border-bottom: 0;
+}
+
+.material-reader .material-content .tableWrapper tr > *:first-child {
+  border-left: 0;
+}
+
+.material-reader .material-content .tableWrapper tr > *:last-child {
+  border-right: 0;
+}
+
+.material-reader .material-content th {
+  background: #f0fdfa;
+  color: var(--reader-ink);
+  font-weight: 700;
+}
+
+.material-reader .material-content tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.material-reader .material-content th > p,
+.material-reader .material-content td > p {
+  margin: 0;
+}
+
+.material-reader .material-content th > p + p,
+.material-reader .material-content td > p + p {
+  margin-top: 0.5em;
+}
+
+.material-reader .material-content td ul,
+.material-reader .material-content td ol {
+  margin: 0.3em 0 0;
+}
+
 .material-reader .material-content blockquote {
   margin: 1.75em 0;
   padding: 18px 22px;

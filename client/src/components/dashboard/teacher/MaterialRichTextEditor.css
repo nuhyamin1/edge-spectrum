@@ -279,6 +279,74 @@
   outline-offset: 3px;
 }
 
+.material-editor__table-tools .material-editor__button {
+  min-width: auto;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+.material-editor__content .tableWrapper {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.material-editor__content table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow: hidden;
+}
+
+.material-editor__content th,
+.material-editor__content td {
+  position: relative;
+  min-width: 1em;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgb(191, 219, 254);
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.material-editor__content th {
+  background: rgb(239, 246, 255);
+  color: rgb(30, 58, 138);
+  font-weight: 800;
+  text-align: left;
+}
+
+.material-editor__content th > p,
+.material-editor__content td > p {
+  margin: 0;
+}
+
+.material-editor__content th > p + p,
+.material-editor__content td > p + p {
+  margin-top: 0.5rem;
+}
+
+.material-editor__content .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 130, 246, 0.15);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.material-editor__content .column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  bottom: -2px;
+  width: 4px;
+  background: rgb(59, 130, 246);
+  pointer-events: none;
+}
+
+.material-editor__content.resize-cursor {
+  cursor: col-resize;
+}
+
 .material-editor__file {
   display: none;
 }
