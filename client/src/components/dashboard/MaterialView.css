@@ -373,8 +373,27 @@
 
 .material-reader .material-content li {
   display: list-item;
+  list-style-type: inherit;
   margin-bottom: 0.6em;
   padding-left: 0.35em;
+}
+
+/* Material content is written with TipTap (<li><p>…</p></li>), but this view
+   also loads Quill's .ql-editor styles, which hide the native marker and draw
+   an inline ::before marker instead. That pseudo marker pushed the <p> onto a
+   new line, so turn it off and rely on the native ::marker. */
+.material-reader .material-content li::before {
+  content: none;
+  display: none;
+}
+
+.material-reader .material-content li > p {
+  margin: 0;
+}
+
+.material-reader .material-content li > ul,
+.material-reader .material-content li > ol {
+  margin: 0.4em 0 0;
 }
 
 .material-reader .material-content li::marker {
